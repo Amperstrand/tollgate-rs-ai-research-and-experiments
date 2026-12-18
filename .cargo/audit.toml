@@ -50,4 +50,21 @@ ignore = [
     "RUSTSEC-2024-0436",  # paste unmaintained
     "RUSTSEC-2025-0134",  # rustls-pemfile unmaintained
     "RUSTSEC-2024-0449",  # unsafe-libyaml unmaintained
+    # ---- 2026-12-18 advisory-DB update (4 findings vs this lockfile):
+    # ----
+    # ---- serde_json 1.0.154 (RUSTSEC-2026-0649, -0650, -0659): FIXED
+    # ---- in-tree by the precise bump to 1.0.157 — no ignore needed.
+    # ----
+    # ---- curve25519-dalek 4.1.3 (RUSTSEC-2026-0620, the AVX-512 backend):
+    # ---- NO patched 4.x exists (patched = >= 5.1.0, a semver-major step
+    # ---- behind ed25519-dalek 3 / jsonwebtoken 11, which cdk has not
+    # ---- taken: the chain is cdk -> cdk-common -> jsonwebtoken 10.4.0 ->
+    # ---- ed25519-dalek 2.2.0 -> curve25519-dalek). The advisory's own
+    # ---- table: on 4.0.0-4.1.3 the backend is used only when the crate is
+    # ---- compiled on NIGHTLY; "or compile on stable" is its stated
+    # ---- workaround. Every build of this repository is on the pinned
+    # ---- stable 1.99.0 (rust-toolchain.toml, ci.yml, release.yml), and
+    # ---- no build sets a curve25519_dalek_backend cfg. Accepted for
+    # ---- that reason. Removal tracks a cdk rev that takes ed25519-dalek 3.
+    "RUSTSEC-2026-0620",  # curve25519-dalek 4.1.3: AVX-512 backend, nightly only; we build on stable
 ]
